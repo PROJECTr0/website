@@ -27,23 +27,9 @@
     }
 
     .presentation-heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
       margin-bottom: clamp(1rem, 2vw, 1.5rem);
-    }
-
-    .presentation-heading h1 {
       font-size: clamp(2rem, 4.4vw, 3.25rem);
       line-height: var(--leading-heading);
-    }
-
-    .presentation-heading time {
-      color: var(--muted);
-      font-size: var(--text-sm);
-      font-variant-numeric: tabular-nums;
     }
 
     .presentation-video {
@@ -61,12 +47,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="site-header"></header>
   <main class="presentations-page" id="main" tabindex="-1">
-    <div class="presentation-heading">
-      <h1 id="pdr-title">Preliminary Design Review</h1>
-      <time datetime="PT3M9S" aria-label="3 minutes, 9 seconds">3:09</time>
-    </div>
+    <h1 class="presentation-heading" id="pdr-title">Preliminary Design Review</h1>
     <video class="presentation-video" controls controlslist="nodownload" playsinline preload="metadata" width="1920" height="1080" aria-labelledby="pdr-title">
-      <source src="assets/preliminary-design-review.mp4?v=2" type="video/mp4">
+      <source src="assets/preliminary-design-review.mp4?v=3" type="video/mp4">
     </video>
     <noscript><div class="container section"><p>This site uses JavaScript to load navigation, team, and progress data. Please enable JavaScript to see that content.</p><p><a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="team.html">Team</a> · <a href="progress.html">Progress</a> · <a href="presentations.html">Presentations</a> · <a href="contact.html">Contact</a></p></div></noscript>
   </main>

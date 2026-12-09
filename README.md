@@ -31,16 +31,16 @@ There is no framework, package manager, build step, or npm dependency. HTML defi
 | `index.html` | Home and hero |
 | `about.html` | Problem, proposed approach, requirements, and cited precedents |
 | `design.html` | Introduction and subsystem rendering container |
-| `team.html`, `progress.html`, `gallery.html` | Page framing; their entries come from JSON |
+| `team.html`, `progress.html` | Page framing; their entries come from JSON |
+| `presentations.html` | Project presentation videos |
 | `contact.html` | Sponsorship and contact links |
 | `data/team.json` | Team members and draft bios |
-| `data/gallery.json` | Photos, captions, alt text, and categories |
 | `data/timeline.json` | Milestones and statuses |
 | `data/subsystems.json` | All seven subsystem descriptions and simulation pipeline |
 | `partials/header.html`, `partials/footer.html` | Shared navigation and footer |
 | `assets/css/theme.css` | Design tokens and light-mode overrides |
 | `assets/css/main.css` | Layout and component styles |
-| `assets/js/` | Shared partials, data rendering, reveals, gallery lightbox |
+| `assets/js/` | Shared partials, data rendering, and reveals |
 | `assets/docs/` | Future approved proposal, reports, and poster PDFs |
 
 ## Editing JSON safely
@@ -48,29 +48,14 @@ There is no framework, package manager, build step, or npm dependency. HTML defi
 JSON is a list inside square brackets. Each item is an object inside braces. Put a comma **between** items, but not after the last item. Names and text need double quotes. Escape a quotation mark within text as `\"`. JSON cannot contain comments. You can check a file before publishing:
 
 ```sh
-python3 -m json.tool data/gallery.json
+python3 -m json.tool data/team.json
 ```
 
 To publish a change, save the file and commit it to `main` on GitHub. The website updates after Pages finishes deploying.
 
-## Add a gallery photo
+## Update the Presentations page
 
-1. Prepare a photo using the guidance in `assets/img/README.md`.
-2. Put it in `assets/img/gallery/`, for example `frame-v1-render.jpg`.
-3. Add this object to `data/gallery.json`:
-
-   ```json
-   {
-     "src": "assets/img/gallery/frame-v1-render.jpg",
-     "alt": "Top view of the first frame concept showing the camera and electronics mounts",
-     "caption": "Frame concept v1, October 2026",
-     "category": "cad"
-   }
-   ```
-
-4. Refresh the gallery. It appears automatically, including in its filter and the keyboard-accessible lightbox.
-
-Use one of four categories: `cad`, `prototype`, `testing`, `team`. Alt text describes what is visually useful; captions provide context. Replace the initial placeholder entry when you have a real image for that category. The initial SVGs are explicitly labeled placeholders, not project renders or evidence of completed work. A missing file falls back to a technical grid. An empty category shows an explanatory message.
+Place an MP4 under `assets/` and add a video player and download link in `presentations.html`. The original `gallery.html` link redirects to this page.
 
 ## Add or update a team member
 
@@ -133,7 +118,7 @@ Or replace it with one decorative image:
 
 Add the referenced files first. Keep this background decorative: describe meaningful engineering information in the visible page text. Choose a dark image with quiet space behind the headline and check contrast. The default mesh uses only CSS and a lightweight schematic SVG, labeled concept/not to scale. It is not a validated vehicle model.
 
-For video, add a visible pause/play control and show the poster instead of autoplay for `prefers-reduced-motion: reduce` before publishing. The initial website has no video and its CSS motion already respects this preference. Keep footage short and compressed; the 300KB photo guideline does not apply to video.
+For video, add a visible pause/play control and show the poster instead of autoplay for `prefers-reduced-motion: reduce` before publishing. The hero’s existing CSS motion already respects this preference. Keep footage short and compressed; the 300KB photo guideline does not apply to video.
 
 ## Deployment on GitHub Pages
 
@@ -150,5 +135,5 @@ All local references are relative, so the site works at the domain root or under
 - Preview over HTTP and open all seven pages.
 - Check that new file paths match capitalization exactly.
 - Test navigation with keyboard and at a narrow mobile width.
-- Try gallery filters, enlarge an image, navigate with arrows, and close with Escape. Focus should return to the image button.
-- Confirm that planned work is not described as completed and replace only placeholders for which real images exist.
+- Play the presentation video, test seeking, and check the MP4 download link.
+- Confirm that planned work is not described as completed.

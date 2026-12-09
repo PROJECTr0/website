@@ -55,7 +55,7 @@ To publish a change, save the file and commit it to `main` on GitHub. The websit
 
 ## Update the Presentations page
 
-Place an MP4 under `assets/` and add a video player and download link in `presentations.html`. The original `gallery.html` link redirects to this page.
+Place an MP4 under `assets/` and add a video player in `presentations.html`. The original `gallery.html` link redirects to this page.
 
 ## Add or update a team member
 
@@ -135,5 +135,5 @@ All local references are relative, so the site works at the domain root or under
 - Preview over HTTP and open all seven pages.
 - Check that new file paths match capitalization exactly.
 - Test navigation with keyboard and at a narrow mobile width.
-- Play the presentation video, test seeking, and check the MP4 download link.
+- Play the presentation video and test seeking on desktop and mobile.
 - Confirm that planned work is not described as completed.
